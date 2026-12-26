@@ -1,117 +1,49 @@
-# 🌾 AGRINOVA — CRM System
+# AGRINOVA CRM
 
-AGRINOVA CRM is a **Customer Relationship Management system** designed to manage agricultural operations, customer interactions, and business workflows efficiently.
+> A desktop admin dashboard for managing AGRINOVA users stored in Google Sheets.
 
-This system helps streamline communication between farmers, suppliers, and administrators while improving productivity and decision-making.
+Administrators use this Tkinter app to register the users of the AGRINOVA system. Each record holds a name, a mobile number and a URL, and is kept in the `MetaData` worksheet of a Google spreadsheet.
 
----
+## Features
 
-## 🚀 Features
+- View all registered users in a table
+- Add, update and delete users, matched by mobile number
+- Google Sheets as the shared database
+- Can be packaged as a Windows executable with PyInstaller
 
-- 👤 Customer Management (Farmers / Clients)
-- 📊 Lead & Sales Tracking  
-- 📁 Data Management Dashboard  
-- 🔄 Workflow Automation  
-- 📞 Communication Tracking  
-- 📈 Analytics & Reporting  
+## Files
 
----
+- `main.py` - the admin dashboard
+- `test.py` - Google Sheets connection test
+- `main.spec` - PyInstaller build configuration
+- `readme` - install and packaging commands
+- `planting.ico` - application icon
+- `build/`, `dist/` - PyInstaller output
 
-## 🧠 Purpose of the Project
-
-- Improve agricultural business efficiency  
-- Centralize customer and operational data  
-- Enable better decision-making using structured data  
-- Reduce manual work through automation  
-
----
-
-## 🏗️ Project Structure
-
-```
-AGRINOVA-CRM/
-│
-├── backend/              
-├── frontend/             
-├── database/             
-├── api/                  
-│
-├── main.py / app.js      
-├── requirements.txt / package.json
-└── README.md
-```
-
----
-
-## ⚙️ Installation
-
-### 1. Clone the repository
+## Getting started
 
 ```bash
 git clone https://github.com/DURKESH-KUMAR/AGRINOVA-CRM.git
 cd AGRINOVA-CRM
 ```
 
----
+1. Install the dependencies:
+   ```bash
+   pip install gspread oauth2client google-auth
+   ```
+2. Create a Google Cloud service account with the Sheets and Drive APIs enabled, and save its key as `credentials.json` next to `main.py`.
+3. Create a spreadsheet with a `MetaData` worksheet whose columns are `Mobile`, `Url` and `Name`, share it with the service account, and set its URL in `main.py`.
+4. Run the app:
+   ```bash
+   python main.py
+   ```
 
-### 2. Install dependencies
+> **Security:** `credentials.json` is a private key. Never commit it or bundle it into an executable you share.
 
-#### For Python:
-```bash
-pip install -r requirements.txt
-```
+## License
 
-#### OR for Node.js:
-```bash
-npm install
-```
+Released under the MIT License.
 
----
+## Author
 
-## ▶️ Usage
-
-### Python
-```bash
-python main.py
-```
-
-### Node.js
-```bash
-npm start
-```
-
----
-
-## 📊 Modules
-
-- Admin Dashboard  
-- Customer Management  
-- Sales Tracking  
-- Reporting System  
-
----
-
-## 🎯 Objective
-
-To provide a smart CRM platform tailored for agricultural business management.
-
----
-
-## 📚 Future Enhancements
-
-- Mobile application support  
-- AI-based recommendations  
-- Cloud deployment  
-- IoT integration  
-
----
-
-## 👨‍💻 Author
-
-**Durkesh Kumar**
-
----
-
-## 📜 License
-
-This project is open-source and available under the MIT License.
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
